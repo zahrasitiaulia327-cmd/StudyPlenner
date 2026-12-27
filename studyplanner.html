@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perencana Belajar</title>
+    <link rel="stylesheet" href="studyplanner.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <h2>Study<span>Plan.</span></h2>
+
+        <p class="menu-title">MENU UTAMA</p>
+
+        <nav>
+            <a href="#beranda" class="active">🏠 Beranda</a>
+            <a href="#jadwal">📅 Jadwal Belajar</a>
+            <a href="#tugas">📝 Daftar Tugas</a>
+            <a href="#kalender">🗓️ Kalender</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>Semangat Belajar! 🌷</p>
+            <small>Rencanakan harimu dengan baik.</small>
+        </div>
+    </aside>
+
+
+    <main class="main-content" id="beranda">
+
+        <header class="top-header">
+            <div>
+                <h1>Selamat Datang! 👋</h1>
+                <p>Siapkan kegiatan belajarmu hari ini.</p>
+            </div>
+
+            <div class="profile">
+                <span>🌸</span>
+                <div>
+                    <b>Pelajar</b>
+                    <small>Pengguna</small>
+                </div>
+            </div>
+        </header>
+
+
+        <section class="summary">
+            <div class="summary-card pink">
+                <span>📚</span>
+                <p>Total Tugas</p>
+                <h2 id="totalTugas">0</h2>
+            </div>
+
+            <div class="summary-card purple">
+                <span>⏳</span>
+                <p>Tugas Belum Selesai</p>
+                <h2 id="belumSelesai">0</h2>
+            </div>
+
+            <div class="summary-card green">
+                <span>✅</span>
+                <p>Tugas Selesai</p>
+                <h2 id="sudahSelesai">0</h2>
+            </div>
+        </section>
+
+
+        <section class="content-card" id="jadwal">
+            <div class="section-heading">
+                <div>
+                    <h2>Jadwal Belajar</h2>
+                    <p>Rencanakan waktu belajarmu.</p>
+                </div>
+            </div>
+
+            <form id="formJadwal" class="form-jadwal">
+
+                <input type="text" id="mataPelajaran"
+                placeholder="Nama mata pelajaran" required>
+
+                <select id="hari" required>
+                    <option value="">Pilih hari</option>
+                    <option>Senin</option>
+                    <option>Selasa</option>
+                    <option>Rabu</option>
+                    <option>Kamis</option>
+                    <option>Jumat</option>
+                    <option>Sabtu</option>
+                    <option>Minggu</option>
+                </select>
+
+                <input type="time" id="jam" required>
+
+                <button type="submit">+ Tambah Jadwal</button>
+
+            </form>
+
+            <div id="daftarJadwal" class="schedule-list"></div>
+        </section>
+
+
+        <section class="content-card" id="tugas">
+            <div class="section-heading">
+                <div>
+                    <h2>Daftar Tugas</h2>
+                    <p>Jangan lupa selesaikan tugasmu!</p>
+                </div>
+            </div>
+
+            <form id="formTugas" class="form-tugas">
+
+                <input type="text" id="namaTugas"
+                placeholder="Masukkan nama tugas..." required>
+
+                <input type="date" id="tanggalTugas" required>
+
+                <button type="submit">Tambah Tugas</button>
+
+            </form>
+
+            <div id="daftarTugas"></div>
+        </section>
+
+    </main>
+
+
+    <aside class="right-panel" id="kalender">
+
+        <div class="calendar-card">
+            <h2>Kalender</h2>
+            <p id="tanggalHariIni"></p>
+
+            <div class="calendar-title">
+                <button id="bulanSebelumnya">‹</button>
+                <b id="namaBulan"></b>
+                <button id="bulanBerikutnya">›</button>
+            </div>
+
+            <div class="calendar-grid" id="kalenderTanggal"></div>
+        </div>
+
+
+        <div class="progress-card">
+            <h2>Progres Belajar</h2>
+            <p>Terus tingkatkan semangatmu!</p>
+
+            <div class="progress-circle" id="lingkaranProgres">
+                <span id="persenProgres">0%</span>
+            </div>
+
+            <p class="progress-info">
+                Persentase tugas yang sudah selesai.
+            </p>
+        </div>
+
+
+        <div class="motivation-card">
+            <h3>💗 Kata Hari Ini</h3>
+            <p>"Sedikit demi sedikit, lama-lama menjadi bukit."</p>
+        </div>
+
+    </aside>
+
+</div>
+
+<script src="studyplanner.js"></script>
+
+</body>
+</html>
