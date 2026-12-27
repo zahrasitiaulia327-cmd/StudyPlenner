@@ -137,8 +137,8 @@ function hitungProgres() {
 
     document.getElementById("persenProgres").textContent= persen + "%";
 
-    document.getElementById("lingkaranProgres").style.background = 
-    conic-gradient(#e879a3 ${persen}%, #ffe3ed ${persen}%);
+    document.getElementById("lingkaranProgres").style.background =
+`   conic-gradient(#e879a3 ${persen}%, #ffe3ed ${persen}%)`;
 }
 
 function simpanData() {
@@ -149,7 +149,7 @@ function simpanData() {
     tampilkanTugas();
 }
 
-let tanggalkalender = new Date ();
+let tanggalkalender = new Date();
 
 function tampilkanKalender() {
     const tahun = tanggalKalender.getFullYear();
@@ -175,13 +175,13 @@ function tampilkanKalender() {
     });
 
     const hariPertama = new Date(tahun, bulan, 1).getDay();
-    const jumlahHari = new Date(tahun, bulan + 1, 0).getDay();
+    const jumlahHari = new Date(tahun, bulan + 1, 0).getDate();
 
     for (let i = 0; i < hariPertama; i++) {
         kalender.appendChild(document.createElement("span"));
     }
 
-    for (let i = 1; i < jumlahHari; i++) {
+    for (let i = 1; i <= jumlahHari; i++) {
         const span = document.createElement("span");
         span.textContent = i;
 
@@ -192,7 +192,7 @@ function tampilkanKalender() {
             bulan === sekarang.getMonth() &&
             tahun === sekarang.getFullYear()
         ) {
-            span.calssList.add("today");
+            span.classList.add("today");
         }
 
         kalender.appendChild(span);
